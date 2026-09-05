@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+name = "emailrisk-api"
+main = "src/index.ts"
+compatibility_date = "2026-09-01"
+
+# Free plan: 100k requests/day. Cost stays at EUR 0 until the product works.
+workers_dev = true
+
+[observability]
+enabled = true
+
+[vars]
+# Overridden per-environment. The RapidAPI proxy secret is a *secret*,
+# set with: wrangler secret put RAPIDAPI_PROXY_SECRET
+DOH_ENDPOINT = "https://cloudflare-dns.com/dns-query"

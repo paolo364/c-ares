@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: MIT
+name: emailrisk CI
+
+# Scoped to the venture directory so this never runs on c-ares changes,
+# and c-ares CI never runs on these.
+on:
+  push:
+    paths:
+      - 'ventures/emailrisk/**'
+      - '.github/workflows/emailrisk-ci.yml'
+  pull_request:
+    paths:
+      - 'ventures/emailrisk/**'
+      - '.github/workflows/emailrisk-ci.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: emailrisk-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: ventures/emailrisk
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    name: typecheck + test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: ventures/emailrisk/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test

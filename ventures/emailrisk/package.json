@@ -1,0 +1,20 @@
+{
+  "name": "emailrisk-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Email risk & disposable-domain detection API served from the edge.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "refresh": "node scripts/refresh-lists.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20260905.1",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8",
+    "wrangler": "^4.129.0"
+  }
+}

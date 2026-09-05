@@ -34,3 +34,8 @@ License: LGPL-2.1-or-later
 Files: src/lib/thirdparty/apple/dnsinfo.h
 Copyright: see file
 License: APSL-2.0
+
+# Email Risk API -- unrelated to the c-ares library; see ventures/emailrisk/README.md
+Files: ventures/emailrisk/*
+Copyright: 2026 emailrisk-api contributors
+License: MIT
